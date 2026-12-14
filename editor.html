@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEDI Galaxy Map – Editor</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css">
+<link rel="stylesheet" href="assets/galaxy.css">
+<link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+<div class="ed">
+  <header class="ed-top">
+    <strong>Galaxy map editor</strong>
+    <div class="ed-modes" role="group" aria-label="Map tool">
+      <button data-mode="select" class="on" title="Click planets, territories and labels to edit them">Select</button>
+      <button data-mode="move" title="Drag planets to new positions">Move planets</button>
+      <button data-mode="moveTerr" title="Drag whole territories to new positions">Move territories</button>
+      <button data-mode="addPlanet" title="Click the map to add a planet">Add planet</button>
+      <button data-mode="addLabel" title="Click the map to add a region label">Add label</button>
+    </div>
+    <span class="ed-status" id="status"></span>
+    <button class="ed-primary" id="quickExport" title="Download galaxy-data.js to upload to the site">Export galaxy-data.js</button>
+  </header>
+  <aside class="ed-side">
+    <nav class="ed-tabs">
+      <button data-tab="planet" class="on">Planet</button>
+      <button data-tab="territories">Territories</button>
+      <button data-tab="zones">Regions</button>
+      <button data-tab="labels">Labels</button>
+      <button data-tab="routes">Routes</button>
+      <button data-tab="io">Import / Export</button>
+    </nav>
+    <div class="ed-body" id="body"></div>
+  </aside>
+  <main class="ed-map" id="map"></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="assets/galaxy-core.js"></script>
+<script src="data/galaxy-data.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

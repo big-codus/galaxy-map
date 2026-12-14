@@ -1,0 +1,113 @@
+/* JEDI galaxy map – shared styles (public map + editor) */
+@font-face { font-family: Oxanium; font-weight: 400; src: url("fonts/Oxanium-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: Oxanium; font-weight: 600; src: url("fonts/Oxanium-SemiBold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: Oxanium; font-weight: 700; src: url("fonts/Oxanium-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face {
+  font-family: "Aurebesh English";
+  src: url("fonts/Aurebesh-English.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --gx-bg: #3a3d42;
+  --gx-ink: #e9edf2;
+  --gx-ink-dim: #a9b1bb;
+  --gx-panel: rgba(22, 25, 30, 0.94);
+  --gx-line: rgba(255, 255, 255, 0.12);
+  --gx-accent: #7fb2ff;
+  --gx-font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --gx-map-font: "Aurebesh English", "Segoe UI", system-ui, sans-serif; /* faction, region and grid labels */
+  /* planet names (drawn on canvas) use Oxanium – see PLANET_FONT in galaxy-core.js */
+}
+
+html, body { margin: 0; height: 100%; background: var(--gx-bg); color: var(--gx-ink); font-family: var(--gx-font); }
+.gx-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.gx-map { position: absolute; inset: 0; background: var(--gx-bg); }
+.gx-map.leaflet-container { background: var(--gx-bg); font-family: var(--gx-font); }
+
+/* ---------- planets canvas ---------- */
+.gx-planet-canvas { position: absolute; top: 0; left: 0; pointer-events: none; transition: opacity .15s; }
+
+/* ---------- grid axis labels ---------- */
+.gx-axis { font-family: var(--gx-map-font); color: rgba(255,255,255,.45); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-align: center; line-height: 20px; white-space: nowrap; pointer-events: none; }
+
+/* ---------- faction + region labels ---------- */
+.gx-text-label { font-family: var(--gx-map-font); pointer-events: none; white-space: nowrap; text-transform: uppercase; font-weight: 700; letter-spacing: .18em;
+  text-align: center; transform-origin: center; transition: opacity .25s; }
+.gx-text-label span { display: inline-block; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); }
+.gx-faction-label { text-shadow: 0 0 4px #000, 0 0 10px rgba(0,0,0,.8); }
+.gx-region-label { color: rgba(220, 235, 255, .42); font-weight: 600; letter-spacing: .3em; text-shadow: 0 0 6px rgba(0,0,0,.5); }
+.gx-hidden { opacity: 0 !important; visibility: hidden; }
+
+.gx-zone.leaflet-interactive { cursor: inherit; }
+
+/* ---------- route tooltips ---------- */
+.leaflet-tooltip.gx-route-tip { background: rgba(15,17,20,.9); color: var(--gx-ink); border: 1px solid var(--gx-line); box-shadow: none; font-size: 12px; }
+.leaflet-tooltip.gx-route-tip::before { display: none; }
+
+/* ---------- UI chrome ---------- */
+.gx-ui { position: absolute; z-index: 1000; font-size: 14px; }
+.gx-card { background: var(--gx-panel); border: 1px solid var(--gx-line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+
+.gx-search { top: 12px; left: 56px; width: min(320px, calc(100% - 80px)); }
+.gx-search input { width: 100%; box-sizing: border-box; padding: 9px 12px; font: inherit; color: var(--gx-ink); background: var(--gx-panel);
+  border: 1px solid var(--gx-line); border-radius: 8px; outline: none; }
+.gx-search input:focus { border-color: var(--gx-accent); }
+.gx-suggest { margin-top: 4px; max-height: 300px; overflow-y: auto; display: none; }
+.gx-suggest.open { display: block; }
+.gx-suggest button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 7px 12px; border: 0; background: none; color: var(--gx-ink);
+  font: inherit; text-align: left; cursor: pointer; }
+.gx-suggest button:hover, .gx-suggest button.active { background: rgba(127,178,255,.15); }
+.gx-suggest small { color: var(--gx-ink-dim); }
+
+.gx-layers { top: 12px; right: 12px; padding: 10px 12px; min-width: 170px; }
+.gx-layers h4, .gx-legend h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gx-ink-dim); }
+.gx-layers label { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; user-select: none; }
+.gx-legend { bottom: 12px; left: 12px; padding: 10px 12px; max-width: 260px; max-height: 45%; overflow-y: auto; }
+.gx-legend-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; border: 0; background: none; color: var(--gx-ink); font: inherit; width: 100%; text-align: left; }
+.gx-legend-row:hover { color: #fff; }
+.gx-swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1.5px solid; box-sizing: border-box; }
+.gx-legend-styles { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gx-line); }
+.gx-legend-styles div { display: flex; align-items: center; gap: 8px; padding: 2px 0; color: var(--gx-ink-dim); font-size: 13px; }
+.gx-legend-styles svg { flex: none; }
+.gx-legend-toggle { display: none; }
+.gx-updated { margin-top: 8px; font-size: 11px; color: var(--gx-ink-dim); }
+
+/* ---------- info panel ---------- */
+.gx-panel { top: 0; right: 0; bottom: 0; width: min(380px, 100%); border-radius: 0; border-width: 0 0 0 1px; overflow-y: auto;
+  transform: translateX(105%); transition: transform .25s ease; z-index: 1100; }
+.gx-panel.open { transform: none; }
+.gx-panel-inner { padding: 20px 22px 28px; }
+.gx-close { position: sticky; top: 0; float: right; margin: -6px -8px 0 0; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08);
+  color: var(--gx-ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.gx-close:hover { background: rgba(255,255,255,.18); }
+.gx-panel h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: .04em; }
+.gx-sub { color: var(--gx-ink-dim); font-size: 13px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.gx-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.08); color: var(--gx-ink); }
+.gx-badge i { width: 8px; height: 8px; border-radius: 50%; }
+.gx-panel h3 { margin: 18px 0 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gx-accent); }
+.gx-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.gx-facts dt { color: var(--gx-ink-dim); }
+.gx-facts dd { margin: 0; }
+.gx-panel ul { margin: 0; padding-left: 18px; }
+.gx-panel li { margin: 3px 0; }
+.gx-timeline { list-style: none; padding: 0 !important; border-left: 2px solid rgba(127,178,255,.35); margin-left: 4px !important; }
+.gx-timeline li { position: relative; padding: 0 0 12px 14px; margin: 0 !important; }
+.gx-timeline li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gx-accent); }
+.gx-timeline b { display: block; font-size: 12px; color: var(--gx-ink-dim); font-weight: 600; }
+.gx-panel a { color: var(--gx-accent); }
+.gx-empty { color: var(--gx-ink-dim); font-style: italic; font-size: 13px; }
+
+.leaflet-control-zoom a { background: var(--gx-panel) !important; color: var(--gx-ink) !important; border-color: var(--gx-line) !important; }
+.leaflet-bar { border: 1px solid var(--gx-line) !important; }
+.leaflet-control-attribution { background: rgba(0,0,0,.4) !important; color: #889 !important; font-size: 10px; }
+.leaflet-control-attribution a { color: #9ab !important; }
+
+@media (max-width: 640px) {
+  .gx-layers { top: 60px; padding: 8px 10px; min-width: 0; font-size: 13px; }
+  .gx-legend { max-width: 200px; }
+  .gx-legend-body { display: none; }
+  .gx-legend.open .gx-legend-body { display: block; }
+  .gx-legend-toggle { display: block; background: none; border: 0; color: var(--gx-ink); font: inherit; padding: 0; cursor: pointer; }
+  .gx-legend h4.gx-legend-head { display: none; }
+  .gx-panel { top: auto; height: 62%; width: 100%; border-width: 1px 0 0; border-radius: 14px 14px 0 0; transform: translateY(105%); }
+}

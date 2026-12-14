@@ -1,0 +1,52 @@
+/* Editor-only layout */
+.ed { position: fixed; inset: 0; display: grid; grid-template-columns: 380px 1fr; grid-template-rows: auto 1fr; font-size: 14px; }
+.ed-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #1b1e23; border-bottom: 1px solid var(--gx-line); flex-wrap: wrap; }
+.ed-modes { display: flex; gap: 2px; background: #2a2e35; padding: 2px; border-radius: 7px; }
+.ed-modes button, .ed-tabs button { border: 0; background: none; color: var(--gx-ink-dim); font: inherit; padding: 6px 11px; border-radius: 5px; cursor: pointer; }
+.ed-modes button.on { background: #4b5563; color: #fff; }
+.ed-status { margin-left: auto; color: var(--gx-ink-dim); font-size: 13px; }
+.ed-status.dirty { color: #f3c969; }
+.ed-side { background: #1f2227; border-right: 1px solid var(--gx-line); display: flex; flex-direction: column; min-height: 0; }
+.ed-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px; border-bottom: 1px solid var(--gx-line); }
+.ed-tabs button.on { background: #343a43; color: #fff; }
+.ed-body { overflow-y: auto; padding: 14px 16px 40px; flex: 1; }
+.ed-map { position: relative; min-height: 0; }
+.ed-map .gx-panel, .ed-map .gx-legend { display: none; }
+
+.ed h3 { margin: 18px 0 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gx-accent); }
+.ed h3:first-child { margin-top: 0; }
+.ed p.hint { color: var(--gx-ink-dim); font-size: 13px; margin: 4px 0 10px; line-height: 1.45; }
+.ed label.f { display: block; margin: 0 0 9px; }
+.ed label.f > span { display: block; font-size: 12px; color: var(--gx-ink-dim); margin-bottom: 3px; }
+.ed input[type=text], .ed input[type=number], .ed input[type=url], .ed select, .ed textarea {
+  width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; font-size: 13px; color: var(--gx-ink);
+  background: #14161a; border: 1px solid #3a3f47; border-radius: 5px; }
+.ed textarea { min-height: 58px; resize: vertical; line-height: 1.4; }
+.ed input:focus, .ed select:focus, .ed textarea:focus { outline: none; border-color: var(--gx-accent); }
+.ed input[type=color] { width: 44px; height: 30px; padding: 0; border: 1px solid #3a3f47; background: none; border-radius: 5px; }
+.ed .row { display: flex; gap: 8px; }
+.ed .row > * { flex: 1; }
+.ed button.b { border: 1px solid #454b55; background: #2c3139; color: var(--gx-ink); font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 5px; cursor: pointer; }
+.ed button.b:hover { background: #363c46; }
+.ed button.danger { border-color: #7a3434; color: #ffb4b4; }
+.ed button.ed-primary, .ed button.primary { border: 0; background: #3d7be0; color: #fff; font: inherit; font-weight: 600; padding: 7px 13px; border-radius: 6px; cursor: pointer; }
+.ed button.ed-primary:hover, .ed button.primary:hover { background: #4f8bf0; }
+.ed .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+.ed .list { display: flex; flex-direction: column; gap: 4px; }
+.ed .item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 6px; background: #262a31; cursor: pointer; border: 1px solid transparent; }
+.ed .item:hover { background: #2d323a; }
+.ed .item.sel { border-color: var(--gx-accent); }
+.ed .item small { color: var(--gx-ink-dim); margin-left: auto; white-space: nowrap; }
+.ed .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.ed .card { background: #262a31; border-radius: 8px; padding: 12px; margin: 10px 0; }
+
+.ed .tl { border: 1px solid #343a43; border-radius: 6px; padding: 8px; margin-bottom: 6px; }
+.ed .tl .row { margin-bottom: 6px; }
+.ed .tl-tools { display: flex; gap: 4px; justify-content: flex-end; }
+.ed .tl-tools button { padding: 2px 8px; }
+.ed .log { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; background: #14161a; border-radius: 6px; padding: 8px; max-height: 260px; overflow: auto; color: #cdd5df; }
+.ed .warn { color: #f3c969; font-size: 12px; margin-top: -4px; margin-bottom: 8px; }
+.ed .empty { color: var(--gx-ink-dim); font-style: italic; }
+.ed-map.mode-addPlanet .leaflet-container, .ed-map.mode-addLabel .leaflet-container { cursor: crosshair !important; }
+.ed-map.mode-move .leaflet-container { cursor: move; }
